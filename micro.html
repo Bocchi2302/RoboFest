@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboFest USTA 2026</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    .campus-photo-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(109, 40, 217, 0.12);
+  box-shadow: var(--shadow-soft);
+  background: #e5e7eb;
+}
+
+.campus-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+.campus-photo-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 22px;
+  background: linear-gradient(180deg, rgba(15,23,42,0.05) 0%, rgba(15,23,42,0.75) 100%);
+  color: white;
+}
+
+.campus-photo-badge {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.18);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+}
+
+.campus-photo-title {
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.campus-photo-text {
+  color: rgba(255,255,255,0.88);
+  line-height: 1.6;
+}
+    :root {
+      --midnight: #050816;
+      --midnight-2: #0b1230;
+      --deep-blue: #2563eb;
+      --electric-blue: #60a5fa;
+      --royal-purple: #7c3aed;
+      --violet: #8b5cf6;
+      --lavender: #ddd6fe;
+      --white-soft: #f8fafc;
+      --slate: #6b7aa8;
+      --text-dark: #111827;
+      --text-soft: #475569;
+      --card-border: rgba(124, 58, 237, 0.14);
+      --soft-purple: rgba(124, 58, 237, 0.10);
+      --soft-blue: rgba(37, 99, 235, 0.10);
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --shadow-soft: 0 14px 40px rgba(15, 23, 42, 0.08);
+      --shadow-hover: 0 24px 56px rgba(15, 23, 42, 0.14);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-dark);
+      background:
+        radial-gradient(circle at top right, rgba(96, 165, 250, 0.14), transparent 22%),
+        radial-gradient(circle at top left, rgba(124, 58, 237, 0.14), transparent 26%),
+        linear-gradient(180deg, #f7f8ff 0%, #eef2ff 100%);
+      min-height: 100vh;
+    }
+
+    .navbar-custom {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(124, 58, 237, 0.12);
+    }
+
+    .navbar-custom .navbar-brand,
+    .navbar-custom .nav-link {
+      color: var(--text-dark) !important;
+    }
+
+    .navbar-custom .nav-link:hover {
+      color: var(--deep-blue) !important;
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: white;
+      padding: 4px;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .hero-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 38px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(96, 165, 250, 0.22), transparent 18%),
+        radial-gradient(circle at 12% 12%, rgba(139, 92, 246, 0.24), transparent 22%),
+        linear-gradient(135deg, #250c40 0%, #10183b 48%, #3c167a 100%);
+      color: white;
+      box-shadow: 0 28px 64px rgba(15, 23, 42, 0.22);
+    }
+
+    .hero-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(255,255,255,0.03), transparent 35%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #dbeafe;
+      font-size: 0.92rem;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 5vw, 5.4rem);
+      line-height: 1.02;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      margin: 0;
+    }
+
+    .hero-accent-blue {
+      color: #93c5fd;
+    }
+
+    .hero-accent-purple {
+      color: #ddd6fe;
+    }
+
+    .hero-subtitle {
+      color: rgba(255,255,255,0.84);
+      font-size: 1.08rem;
+      line-height: 1.75;
+      max-width: 760px;
+    }
+
+    .main-btn,
+    .outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      border-radius: 18px;
+      padding: 14px 24px;
+      font-weight: 800;
+      transition: 0.25s ease;
+    }
+
+    .main-btn {
+      background: linear-gradient(135deg, var(--royal-purple), var(--deep-blue));
+      color: white;
+      border: none;
+      box-shadow: 0 18px 32px rgba(59, 130, 246, 0.24);
+    }
+
+    .main-btn:hover {
+      transform: translateY(-3px);
+      color: white;
+    }
+
+    .outline-btn {
+      background: rgba(255,255,255,0.08);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(10px);
+    }
+
+    .outline-btn:hover {
+      transform: translateY(-3px);
+      color: white;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .hero-info-card {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 28px;
+      padding: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 34px rgba(0,0,0,0.14);
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(255,255,255,0.62);
+      font-weight: 700;
+    }
+
+    .info-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 8px;
+      color: white;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .countdown-box {
+      border-radius: 22px;
+      padding: 18px 12px;
+      text-align: center;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .countdown-number {
+      font-size: 2rem;
+      font-weight: 900;
+      color: white;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .detail-divider{
+  margin: 32px 0;
+
+    }
+    .detail-divider-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--royal-purple);
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: 1px solid rgba(124, 58, 237, 0.14);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.08);
+    }
+    .detail-footer {
+      border-top: 1px solid rgba(109, 40, 217, 0.08);
+      color: var(--slate);
+      font-size: 0.95rem;
+      padding: 18px 0;
+    }
+
+    .countdown-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.70);
+      font-weight: 700;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--royal-purple);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      color: #1d2453;
+    }
+
+    .section-subtitle {
+      color: var(--text-soft);
+      line-height: 1.8;
+      max-width: 760px;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(10px);
+    }
+
+    .soft-card {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.10), rgba(37, 99, 235, 0.10));
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .competition-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(238,242,255,0.96) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      transition: 0.28s ease;
+      height: 100%;
+      position: relative;
+    }
+
+    .competition-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .competition-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .competition-card-body {
+      padding: 22px;
+    }
+
+    .competition-year {
+      display: inline-flex;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.10);
+      color: var(--royal-purple);
+      font-weight: 800;
+      font-size: 0.78rem;
+      margin-bottom: 12px;
+    }
+
+    .competition-card h4 {
+      font-weight: 900;
+      margin-bottom: 10px;
+      color: #1d2453;
+    }
+
+    .competition-card p {
+      color: #50607f;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .mini-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .mini-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #f5f7ff;
+      border: 1px solid rgba(124, 58, 237, 0.12);
+      font-size: 0.78rem;
+      color: var(--slate);
+      font-weight: 700;
+    }
+
+    .link-btn {
+      color: var(--deep-blue);
+      font-weight: 900;
+      background: none;
+      border: none;
+      padding: 0;
+      position: relative;
+    }
+
+    .link-btn::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 2px;
+      background: var(--deep-blue);
+      margin-top: 4px;
+      transition: width 0.25s ease;
+    }
+
+    .link-btn:hover::after {
+      width: 100%;
+    }
+
+    .stat-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(240,244,255,0.96));
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      box-shadow: var(--shadow-soft);
+      padding: 24px;
+      height: 100%;
+    }
+
+    .stat-top {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--deep-blue);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .stat-big {
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 10px;
+      color: #1d2453;
+    }
+
+    .stat-card p {
+      color: var(--text-soft);
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--card-border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(240,244,255,0.96));
+      height: 100%;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-caption {
+      padding: 16px 18px;
+      color: #50607f;
+      font-weight: 700;
+    }
+
+    .agenda-item {
+      display: flex;
+      align-items: start;
+      gap: 14px;
+      border-radius: 22px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(240,244,255,0.96));
+      border: 1px solid var(--card-border);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+      margin-bottom: 14px;
+    }
+
+    .agenda-number {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--royal-purple), var(--deep-blue));
+      color: white;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .agenda-item-title {
+      font-weight: 900;
+      margin-bottom: 6px;
+      color: #1d2453;
+    }
+
+    .agenda-item-desc {
+      color: var(--text-soft);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .timeline-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(240,244,255,0.96));
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      height: 100%;
+    }
+
+    .timeline-time {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.10);
+      color: var(--deep-blue);
+      font-weight: 900;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
+    .timeline-card h5 {
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .timeline-card p {
+      color: var(--text-soft);
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .form-panel {
+      border-radius: 30px;
+      padding: 34px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.10), rgba(37, 99, 235, 0.12));
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-control-custom,
+    .form-select-custom {
+      background: rgba(252,253,255,0.96);
+      border: 1px solid rgba(124, 58, 237, 0.14);
+      color: var(--text-dark);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .form-control-custom::placeholder {
+      color: var(--slate);
+    }
+
+    .form-control-custom:focus,
+    .form-select-custom:focus {
+      background: white;
+      color: var(--text-dark);
+      border-color: var(--royal-purple);
+      box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.12);
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, var(--royal-purple), var(--deep-blue));
+      border: none;
+      border-radius: 16px;
+      color: white;
+      font-weight: 900;
+      padding: 14px 20px;
+      transition: 0.25s ease;
+      box-shadow: 0 18px 30px rgba(37, 99, 235, 0.20);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .alert-custom {
+      display: none;
+      margin-top: 18px;
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      color: #166534;
+      font-weight: 700;
+    }
+
+    .sponsor-box {
+      height: 110px;
+      border-radius: 22px;
+      border: 1px dashed rgba(124, 58, 237, 0.24);
+      background: rgba(255,255,255,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7aa8;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .contact-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(240,244,255,0.96));
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      height: 100%;
+    }
+
+    .contact-card h5 {
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .contact-card p,
+    .contact-card li {
+      color: var(--text-soft);
+      line-height: 1.75;
+    }
+
+    .contact-list {
+      padding-left: 18px;
+      margin-bottom: 0;
+    }
+
+    .footer-shell {
+      border-top: 1px solid rgba(109, 40, 217, 0.08);
+      color: var(--slate);
+      font-size: 0.95rem;
+    }
+
+    .detail-page {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.10), transparent 22%),
+        radial-gradient(circle at top left, rgba(139, 92, 246, 0.12), transparent 26%),
+        linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    }
+
+    .detail-hero {
+      padding: 44px 0 22px;
+    }
+
+    .detail-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--royal-purple);
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+
+    .detail-cover {
+      border-radius: 34px;
+      overflow: hidden;
+      min-height: 430px;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.15);
+    }
+
+    .detail-cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,16,32,0.14) 0%, rgba(11,16,32,0.78) 100%);
+    }
+
+    .detail-cover-content {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      padding: 36px;
+      color: white;
+    }
+    .detail-top-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.detail-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.detail-info-box {
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(240,244,255,0.96));
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.05);
+}
+
+.detail-info-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--slate);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.detail-info-value {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1d2453;
+  line-height: 1.5;
+}
+
+.detail-section-stack {
+  display: grid;
+  gap: 20px;
+}
+
+.detail-panel.soft {
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(243,246,255,0.98));
+}
+
+.detail-list.two-cols {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.detail-item.strong {
+  background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(37,99,235,0.08));
+  border-color: rgba(124, 58, 237, 0.14);
+  font-weight: 700;
+}
+
+.detail-score-card {
+  background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.05);
+}
+
+.detail-score-card + .detail-score-card {
+  margin-top: 16px;
+}
+
+.detail-score-title {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--deep-blue);
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.detail-divider-title {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #1d2453;
+  margin-bottom: 14px;
+}
+
+.detail-bottom-block {
+  margin-top: 24px;
+}
+
+.detail-general-rules {
+  margin-top: 8px;
+}
+
+.detail-summary-lead {
+  font-size: 1.04rem;
+  color: var(--text-soft);
+  line-height: 1.8;
+  margin: 0;
+}
+
+.detail-sticky-side {
+  position: sticky;
+  top: 96px;
+}
+
+@media (max-width: 991px) {
+  .detail-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-list.two-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-sticky-side {
+    position: static;
+  }
+}
+
+    .detail-kicker {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-weight: 800;
+      opacity: 0.95;
+    }
+
+    .detail-title {
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.02;
+      margin: 12px 0 14px;
+      letter-spacing: -0.03em;
+    }
+
+    .detail-summary {
+      max-width: 760px;
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.93);
+    }
+
+    .detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .detail-badge {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 0.92rem;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+    }
+
+    .detail-content {
+      padding: 30px 0 70px;
+    }
+
+    .detail-panel {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(109, 40, 217, 0.10);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.06);
+      height: 100%;
+    }
+
+    .detail-panel-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--royal-purple);
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .detail-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .detail-item {
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.05), rgba(56, 189, 248, 0.06));
+      border: 1px solid rgba(109, 40, 217, 0.08);
+      color: var(--text-dark);
+      line-height: 1.65;
+    }
+
+    .detail-highlight {
+      background: linear-gradient(135deg, var(--violet) 0%, var(--deep-blue) 100%);
+      color: white;
+      border-radius: 30px;
+      padding: 26px;
+      box-shadow: 0 20px 42px rgba(29, 78, 216, 0.22);
+    }
+
+    .detail-highlight .detail-panel-title {
+      color: rgba(255,255,255,0.82);
+    }
+
+    .detail-highlight p {
+      margin: 0;
+      line-height: 1.75;
+      font-size: 1.05rem;
+    }
+
+    .detail-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .detail-meta-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(109, 40, 217, 0.10);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.05);
+    }
+
+    .detail-meta-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--slate);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .detail-meta-value {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    .detail-cta-bar {
+      margin-top: 24px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 991px) {
+      .brand-logo {
+        width: 48px;
+        height: 48px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.2rem, 9vw, 3.6rem);
+      }
+
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .detail-cover {
+        min-height: 320px;
+      }
+
+      .detail-cover-content {
+        padding: 24px;
+      }
+
+      .detail-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container py-2">
+      <div class="d-flex align-items-center gap-3">
+        <img src="logo-usta.png" alt="Logo Universidad Santo Tomás" class="brand-logo" />
+        <div>
+          <div class="text-uppercase small fw-bold text-secondary">Facultad de Ingeniería de Sistemas y Mecatrónica</div>
+          <a class="navbar-brand fw-bold fs-4 m-0" href="#">RoboFest USTA 2026</a>
+        </div>
+      </div>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarContent"
+        aria-controls="navbarContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse mt-3 mt-lg-0" id="navbarContent">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#competencias">Categorías</a></li>
+          <li class="nav-item"><a class="nav-link" href="#premios">Premios</a></li>
+          <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+          <li class="nav-item"><a class="nav-link" href="#ubicacion">Ubicación</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cronograma">Cronograma</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section id="inicio" class="container py-5">
+    <div class="hero-wrap p-4 p-lg-5">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-lg-7">
+          <div class="hero-badge mb-3">Competencia universitaria · Robótica · Innovación · STEM</div>
+          <h1 class="hero-title mb-4">
+            El festival donde la
+            <span class="hero-accent-blue">ingeniería</span>
+            y la
+            <span class="hero-accent-purple">autonomía</span>
+            compiten.
+          </h1>
+          <p class="hero-subtitle mb-4">
+            RoboFest USTA 2026 reúne pruebas de visión artificial, navegación autónoma,
+            seguimiento de línea, control RC, coordinación maestro–esclavo y desafíos
+            robóticos pensados para colegios, semilleros y estudiantes universitarios.
+          </p>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="hero-info-card">
+                <div class="info-label">Fecha del evento</div>
+                <div class="info-value">22 Agosto 2026</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="hero-info-card">
+                <div class="info-label">Ubicación</div>
+                <div class="info-value">USTA · Villavicencio</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="hero-info-card">
+                <div class="info-label">Inscripción</div>
+                <div class="info-value">$50.000 COP</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#inscripcion" class="main-btn">Inscribirse ahora</a>
+            <a href="#competencias" class="outline-btn">Ver categorías</a>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-info-card p-4 mb-4">
+            <div class="info-label mb-3">La competencia comienza en</div>
+            <div class="countdown-grid">
+              <div class="countdown-box">
+                <div class="countdown-number" id="days">00</div>
+                <div class="countdown-label">Días</div>
+              </div>
+              <div class="countdown-box">
+                <div class="countdown-number" id="hours">00</div>
+                <div class="countdown-label">Horas</div>
+              </div>
+              <div class="countdown-box">
+                <div class="countdown-number" id="minutes">00</div>
+                <div class="countdown-label">Minutos</div>
+              </div>
+              <div class="countdown-box">
+                <div class="countdown-number" id="seconds">00</div>
+                <div class="countdown-label">Segundos</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-info-card p-4 text-center">
+            <img src="logo-usta.png" alt="Logo USTA" style="width:160px; max-width:100%; height:auto;" class="mb-3">
+            <div class="info-label">Evento institucional</div>
+            <div class="mt-3" style="color: rgba(255,255,255,0.84); line-height:1.7;">
+              Competencia de robótica con enfoque académico, tecnológico y de proyección regional.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container py-4">
+    <div class="glass-card p-4 p-lg-5">
+      <div class="section-kicker">Descubre RoboFest</div>
+      <h2 class="section-title">Una experiencia de competencia robótica</h2>
+
+      <div class="ratio ratio-16x9 rounded-4 overflow-hidden" style="background: linear-gradient(135deg, #0f172a, #6d28d9); box-shadow: var(--shadow-soft);">
+        <div class="d-flex align-items-center justify-content-center text-white fw-bold fs-4">
+          Aquí se pondra un taser del evento.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="competencias" class="container py-5">
+    <div class="section-kicker">Categorías de competencia</div>
+    <h2 class="section-title">Elige tu desafío y demuestra tus habilidades</h2>
+    <p class="section-subtitle mb-4">
+      Cada categoría fue diseñada para evaluar velocidad, autonomía, precisión, control
+      y estrategia en distintos entornos de competición.
+    </p>
+
+    <div class="row g-4" id="cardsContainer"></div>
+  </section>
+
+  <section id="premios" class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="soft-card p-4 p-lg-5 h-100">
+          <div class="section-kicker">Premios y costos</div>
+          <h2 class="section-title">Compite por premios y reconocimiento</h2>
+          <p class="section-subtitle mb-4">
+            Cada categoría puede contar con premiación, incentivos y visibilidad institucional.
+            La apertura de categorías depende de la cantidad mínima de equipos inscritos.
+          </p>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="stat-card">
+                <div class="stat-top">Primer lugar</div>
+                <div class="stat-big">$400K</div>
+                <p>COP estimados por categoría.</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat-card">
+                <div class="stat-top">Segundo lugar</div>
+                <div class="stat-big">$200K</div>
+                <p>COP estimados por categoría.</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat-card">
+                <div class="stat-top">Inscripción</div>
+                <div class="stat-big">$50K</div>
+                <p>COP por equipo, con participación en una categoría.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 text-secondary" style="line-height:1.8;">
+            Incluye certificado de participación, acceso al evento y acompañamiento general de la organización.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="glass-card p-4 p-lg-5 h-100">
+          <div class="section-kicker">Requisitos</div>
+          <h3 class="fw-bold mb-3">Condiciones importantes</h3>
+          <ul class="mb-0 text-secondary" style="line-height:1.9; padding-left: 18px;">
+            <li>La categoría debe alcanzar un mínimo de equipos inscritos.</li>
+            <li>Los premios pueden ajustarse según participación.</li>
+            <li>Los organizadores informarán el estado de cada categoría.</li>
+            <li>Se recomienda inscripción anticipada.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" class="container py-5">
+    <div class="section-kicker">Galería</div>
+    <h2 class="section-title">Visualiza el estilo del evento</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="gallery-item">
+          <img src="pista.png" alt="Galería RoboFest 1">
+          <div class="gallery-caption">Competencia de robots en pista</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="gallery-item">
+          <img src="pruebas.jpeg" alt="Galería RoboFest 2">
+          <div class="gallery-caption">Zona de pruebas y calibración</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="gallery-item">
+          <img src="exi.jpeg" alt="Galería RoboFest 3">
+          <div class="gallery-caption">Exhibición de prototipos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="glass-card p-4 p-lg-5 h-100">
+          <div class="section-kicker">Ubicación del evento</div>
+          <h2 class="section-title">Únete a RoboFest USTA</h2>
+          <p class="section-subtitle mb-4">
+            El evento se llevará a cabo en la Universidad Santo Tomás Seccional Villavicencio. Aquí encontrarás un ambiente académico y tecnológico ideal para
+            la competencia.
+          </p>
+
+          <div class="agenda-item">
+            <div class="agenda-number">1</div>
+            <div>
+              <div class="agenda-item-title">Dirección</div>
+              <p class="agenda-item-desc">Universidad Santo Tomás · Villavicencio, Meta, Colombia.</p>
+            </div>
+          </div>
+
+          <div class="agenda-item">
+            <div class="agenda-number">2</div>
+            <div>
+              <div class="agenda-item-title">Fecha y horario</div>
+              <p class="agenda-item-desc">24 de octubre de 2026 · 8:00 AM a 6:00 PM.</p>
+            </div>
+          </div>
+
+          <div class="agenda-item mb-0">
+            <div class="agenda-number">3</div>
+            <div>
+              <div class="agenda-item-title">Participantes</div>
+              <p class="agenda-item-desc">Estudiantes de colegios, semilleros y universidades.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+  <div class="soft-card p-3 p-lg-4 h-100">
+    <div class="campus-photo-wrap">
+      <img
+        src="https://www.ustavillavicencio.edu.co/images/universidad/varios/PANORAMICA-_USTA-2023.png"
+        alt="Campus Universidad Santo Tomás Villavicencio"
+        class="campus-photo"
+      />
+      <div class="campus-photo-overlay">
+        <div class="campus-photo-badge">Sede del evento</div>
+        <h4 class="campus-photo-title">Universidad Santo Tomás</h4>
+        <p class="campus-photo-text mb-0">Villavicencio · Meta · Colombia</p>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+  </section>
+
+  <section id="cronograma" class="container py-5">
+    <div class="section-kicker">Cronograma del evento</div>
+    <h2 class="section-title">Programación principal del día</h2>
+    <p class="section-subtitle mb-4">
+      Puedes ajustar horarios según la organización final, pero esta estructura ya se ve como un evento formal.
+    </p>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="timeline-card">
+          <div class="timeline-time">07:00 AM - 08:00 AM</div>
+          <h5>Registro de robots</h5>
+          <p>Verificación, control técnico, registro de equipos y pruebas iniciales.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="timeline-card">
+          <div class="timeline-time">08:00 AM - 08:30 AM</div>
+          <h5>Apertura del concurso</h5>
+          <p>Bienvenida institucional, presentación de jueces y lineamientos generales.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="timeline-card">
+          <div class="timeline-time">09:00 AM - 12:00 PM</div>
+          <h5>Competencias matutinas</h5>
+          <p>Ejecución de categorías principales con monitoreo técnico y staff.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="timeline-card">
+          <div class="timeline-time">10:00 AM - 10:30 AM</div>
+          <h5>Refrigerio y networking</h5>
+          <p>Espacio de descanso, interacción entre equipos y circulación de visitantes.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="timeline-card">
+          <div class="timeline-time">12:00 PM - 12:30 PM</div>
+          <h5>Premiación parcial</h5>
+          <p>Reconocimiento de categorías ya finalizadas durante la jornada matutina.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="timeline-card">
+          <div class="timeline-time">03:00 PM - 05:00 PM</div>
+          <h5>Finales y clausura</h5>
+          <p>Fases definitivas, premiación final y cierre oficial del evento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inscripcion" class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="glass-card p-4 p-lg-5 h-100">
+          <div class="section-kicker">Proceso de inscripción</div>
+          <h2 class="section-title">Registra tu equipo</h2>
+          <p class="section-subtitle">
+            Completa el formulario con la categoría, el nombre del equipo y el contacto institucional.
+          </p>
+
+          <div id="agendaContainer" class="mt-4"></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="form-panel h-100">
+          <div class="section-kicker text-white" style="color:#e9d5ff !important;">Formulario base</div>
+          <h2 class="section-title text-white mt-2">Inscripción rápida</h2>
+
+          <form class="mt-4" id="registroForm">
+            <div class="mb-3">
+              <input
+                type="text"
+                class="form-control form-control-custom"
+                id="teamName"
+                placeholder="Nombre del equipo"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <input
+                type="text"
+                class="form-control form-control-custom"
+                id="captainName"
+                placeholder="Capitán del equipo"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <input
+                type="email"
+                class="form-control form-control-custom"
+                id="email"
+                placeholder="Correo institucional"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <select class="form-select form-select-custom" id="competition" required></select>
+            </div>
+
+            <button type="submit" class="submit-btn w-100">Enviar inscripción</button>
+
+            <div id="formMessage" class="alert-custom">
+              Inscripción registrada correctamente.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sponsors" class="container py-5">
+    <div class="soft-card p-4 p-lg-5">
+      <div class="section-kicker">Organizadores y patrocinadores</div>
+      <h2 class="section-title">Espacio para aliados del evento</h2>
+      <p class="section-subtitle mb-4">
+        Área ideal para mostrar facultades, semilleros, grupos de investigación, IEEE, empresas invitadas y patrocinadores.
+      </p>
+
+      <div class="row g-4">
+        <div class="col-6 col-md-3"><div class="sponsor-box">Organizador 1</div></div>
+        <div class="col-6 col-md-3"><div class="sponsor-box">Organizador 2</div></div>
+        <div class="col-6 col-md-3"><div class="sponsor-box">Sponsor 1</div></div>
+        <div class="col-6 col-md-3"><div class="sponsor-box">Sponsor 2</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="container py-5">
+    <div class="section-kicker">Contacto</div>
+    <h2 class="section-title">¿Tienes preguntas? Estamos aquí para ayudarte</h2>
+    <p class="section-subtitle mb-4">
+      Agrega aquí correo institucional, información del evento, responsables y enlaces rápidos.
+    </p>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="contact-card">
+          <h5>Institución</h5>
+          <p>Universidad Santo Tomás · Villavicencio</p>
+          <ul class="contact-list">
+            <li>Evento académico de robótica</li>
+            <li>Facultad de Ingeniería de Sistemas y Mecatrónica</li>
+            <li>Proyección STEM y tecnológica</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="contact-card">
+          <h5>Correo de contacto</h5>
+          <p>eventos.robotica@usta.edu.co</p>
+          <p class="mb-0">Aquí puedes enlazar formulario, WhatsApp o correo de soporte.</p>
+        </div>
+      </div>
+
+     
+    </div>
+  </section>
+
+  <footer class="container py-4 pb-5 footer-shell">
+    © 2026 RoboFest USTA · Micrositio borrador para evaluación visual.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const eventDate = new Date('2026-08-22T08:00:00');
+
+      const generalRules = [
+        'Peso máximo permitido para robots terrestres: 600 gramos, excepto RoboNav Challenge.',
+        'Los robots deben ser seguros: sin puntas expuestas, cables sueltos ni elementos inflamables.',
+        'Se permite el uso de sensores IR, ultrasónicos, color, IMU, cámaras y módulos inalámbricos.',
+        'Cada equipo tendrá 3 minutos previos para calibración en zona de espera.',
+        'No se permite interferencia con otros robots ni controladores.',
+        'Las decisiones del jurado son finales.'
+      ];
+
+      const competitionDetails = [
+        {
+          id: 'luz-roja-verde-azul',
+          title: 'Luz Roja – Luz Verde – Luz Azul',
+          desc: 'Detección de color, reacción precisa y control de movimiento en tiempo real.',
+          image: 'luz.jpeg',
+          reglamentoFile:"RoboFest_luz.pdf",
+          summary: 'El robot debe identificar de manera precisa los colores proyectados en pantalla y ejecutar la acción correcta con rapidez, precisión y control.',
+          rules: [
+            'Verde: avanzar.',
+            'Rojo: detenerse por completo.',
+            'Azul: retroceder de forma controlada.',
+            'Cada color dura entre 4 y 15 segundos.',
+            'Dimensiones máximas: 20 x 15 x 15 cm.',
+            'Se permite sensor RGB o cámara.'
+          ],
+          tools: [
+            'ESP32 o Arduino Mega',
+            'Sensor RGB TCS34725',
+            'Módulo controlador L298N o TB6612',
+            'Motores DC con caja reductora',
+            'Baterías LiPo o Li-Ion 7.4V',
+            'Chasis modular compatible con las medidas'
+          ],
+          scoring: [
+            'Reacción correcta al color: +10 pts',
+            'Completar pista sin fallos: +20 pts',
+            'Avance en color incorrecto: -3 seg'
+          ],
+          winner: 'Gana el robot que complete la pista primero sin incurrir en fallos.'
+        },
+        {
+          id: 'laberinto-autonomo',
+          title: 'Laberinto – Robot Solucionador',
+          desc: 'Navegación inteligente, percepción del entorno y toma de decisiones.',
+          image: 'lab.jpeg',
+          reglamentoFile:"RoboFest_laberinto.pdf",
+          summary: 'El robot debe resolver un laberinto sin intervención humana, aplicando navegación autónoma, percepción del entorno y ejecución en tiempo real.',
+          rules: [
+            'Laberinto construido en MDF o cartón, con paredes de 10–15 cm.',
+            'Tiempo máximo por intento: 3 minutos.',
+            'Peso máximo: 600 g.',
+            'Dimensiones máximas: 20 x 15 x 15 cm.',
+            'Autonomía total durante la ejecución.',
+            'Se permiten sensores IR, ultrasónicos, cámara o LIDAR.'
+          ],
+          tools: [
+            'ESP32 o Arduino Mega',
+            'Sensor HC-SR04',
+            'Motores DC con caja reductora',
+            'Controlador TB6612 o L298N',
+            'Baterías LiPo o Li-Ion 7.4V',
+            'Chasis modular compatible con las medidas'
+          ],
+          scoring: [
+            'Completar el laberinto: +30 pts',
+            'Impacto contra pared: -2 seg'
+          ],
+          winner: 'Gana el equipo con más puntos y mejor tiempo de resolución.'
+        },
+        {
+          id: 'maestro-esclavo',
+          title: 'Competencia de Relevos Maestro–Esclavo',
+          desc: 'Coordinación, réplica de trayectorias y comunicación entre robots.',
+          image: 'esclavo.jpeg',
+          reglamentoFile: 'RoboFest_maestro.pdf',
+          summary: 'El robot Maestro recorre la pista bajo control remoto y el robot Esclavo recibe los datos para replicar el recorrido de manera autónoma.',
+          rules: [
+            'Peso máximo por robot: 600 g.',
+            'Dimensiones máximas: 20 x 15 x 15 cm.',
+            'El Maestro debe ser operado únicamente por el capitán del equipo.',
+            'La transmisión puede ser Bluetooth, WiFi, cable u otro medio sin interferencia.',
+            'El Esclavo debe iniciar automáticamente su recorrido.',
+            'No se permite ayuda humana durante la ejecución del Esclavo.'
+          ],
+          tools: [
+            'Sistema RC transmisor/receptor 2.4 GHz',
+            'ESP32',
+            'Módulos WiFi / Bluetooth / NRF24L01',
+            'Motores DC con caja reductora',
+            'Controlador TB6612 o L298N',
+            'Baterías LiPo o Li-Ion 7.4V'
+          ],
+          scoring: [
+            'Recorrido replicado correctamente: +30 pts',
+            'Diferencia de trayectoria menor a 10 cm: +10 pts',
+            'Diferencia de trayectoria mayor a 10 cm: -5 pts',
+            'Tiempo rápido menor al promedio: +5 pts'
+          ],
+          winner: 'Gana el equipo cuya réplica del recorrido sea más precisa y rápida.'
+        },
+        {
+          id: 'botes-rc',
+          title: 'Competencia de Botes RC',
+          desc: 'Carrera acuática de velocidad, maniobrabilidad y precisión entre boyas.',
+          image: 'botes.jpeg',
+          reglamentoFile: 'RoboFest_botes.pdf',
+          summary: 'Prueba acuática de velocidad y maniobrabilidad en piscina o lago, donde cada bote debe completar un circuito delimitado por boyas.',
+          rules: [
+            'Dimensiones máximas: 30 cm de largo x 15 cm de ancho.',
+            'No existe límite de peso si mantiene flotabilidad estable.',
+            'Se permiten motores brushed o brushless.',
+            'Sistema RC libre; se recomienda 2.4 GHz.',
+            'El recorrido estará marcado con boyas.'
+          ],
+          tools: [
+            'Motores brushed o brushless',
+            'Sistema RC transmisor/receptor 2.4 GHz',
+            'Baterías LiPo o Li-Ion 11.1V',
+            'Servo para dirección',
+            'ESP32',
+            'ESC controlador de motor'
+          ],
+          scoring: [
+            'Completar el recorrido: +30 pts',
+            'Tiempo rápido menor al promedio: +10 pts',
+            'Tocar la boya: +5 seg',
+            'Colisión deliberada: -15 pts'
+          ],
+          winner: 'Gana el bote más rápido con menos penalizaciones.'
+        },
+        {
+          id: 'seguidor-linea-mixta',
+          title: 'Seguidor de Línea Mixta',
+          desc: 'Seguimiento de línea con cambios de contraste en tiempo real.',
+          image: 'seguidor.jpeg',
+          reglamentoFile: 'RoboFest_seguidor.pdf',
+          summary: 'El robot sigue una pista que cambia inesperadamente entre negro sobre blanco y blanco sobre negro, adaptando su algoritmo en tiempo real.',
+          rules: [
+            'Pista mixta con cambios inesperados de contraste.',
+            'Peso máximo: 600 g.',
+            'Dimensiones máximas: 20 x 15 x 15 cm.',
+            'No se permiten turbinas ni sistemas de succión.',
+            'Máximo 3 salidas de pista.',
+            'Se permiten sensores IR o cámara.'
+          ],
+          tools: [
+            'ESP32 o Arduino Nano',
+            'Sensores IR en array o matriz',
+            'Controlador L298N o TB6612',
+            'Motores de caja reductora',
+            'Baterías LiPo o Li-Ion 11.1V'
+          ],
+          scoring: [
+            'Completar pista: +30 pts',
+            'Tiempo rápido menor al promedio: +10 pts',
+            'Salida de pista: -5 pts'
+          ],
+          winner: 'Gana el robot más rápido.'
+        },
+        {
+          id: 'robonav',
+          title: 'RoboNav Challenge',
+          desc: 'Mapeo, visión artificial y navegación por checkpoints.',
+          image: 'nav.jpeg',
+          reglamentoFile: 'RoboFest_robonav.pdf',
+          summary: 'Prueba de navegación autónoma en interiores donde el robot debe mapear el entorno, esquivar obstáculos y alcanzar checkpoints con QR o AprilTags.',
+          rules: [
+            'Dimensiones máximas del robot: 20 x 20 cm.',
+            'Entorno variable entre rondas.',
+            'La pista puede incluir mesas, sillas, cajas y personas.',
+            'Debe existir sistema de mapeo y navegación autónoma.',
+            'Uso obligatorio de cámara para detectar QR o AprilTags.',
+            'Tiempo máximo por intento: 15 minutos.',
+            'Se permite reinicio manual con penalización.'
+          ],
+          tools: [
+            'Portátil, Raspberry Pi 4 o Jetson Nano',
+            'Cámara',
+            'Sensor HC-SR04',
+            'Sensor IR',
+            'Motores DC con caja reductora',
+            'Baterías LiPo o Li-Ion 11.1V con autonomía suficiente',
+            'Controlador L298N o TB6612',
+            'LIDAR, Kinect 1 o Kinect 2'
+          ],
+          scoring: [
+            'QR detectado y registrado: +10 pts',
+            'Tiempo rápido menor al promedio: +5 pts',
+            'Colisión con obstáculo: -5 pts',
+            'Reinicio manual: -10 pts',
+            'Trayectoria incompleta: -10 pts'
+          ],
+          winner: 'Gana el equipo con la mayor cantidad de puntos.'
+        }
+      ];
+
+      const agenda = [
+        {
+          title: 'Convocatoria e inscripciones',
+          desc: 'Apertura oficial de equipos, categorías y difusión institucional.'
+        },
+        {
+          title: 'Publicación del reglamento técnico',
+          desc: 'Entrega de lineamientos, restricciones, puntuación y criterios del jurado.'
+        },
+        {
+          title: 'Jornada de clasificación',
+          desc: 'Validación técnica, pruebas iniciales y clasificación por desempeño.'
+        },
+        {
+          title: 'Finales y premiación',
+          desc: 'Ejecución de rondas definitivas, cierre del evento y premiación.'
+        }
+      ];
+
+      const cardsContainer = document.getElementById('cardsContainer');
+      const agendaContainer = document.getElementById('agendaContainer');
+      const registroForm = document.getElementById('registroForm');
+      const formMessage = document.getElementById('formMessage');
+      const competitionSelect = document.getElementById('competition');
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = eventDate.getTime() - now;
+
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+
+        if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+        if (distance <= 0) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minutesEl.textContent = '00';
+          secondsEl.textContent = '00';
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((distance / (1000 * 60)) % 60);
+        const seconds = Math.floor((distance / 1000) % 60);
+
+        daysEl.textContent = String(days).padStart(2, '0');
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minutesEl.textContent = String(minutes).padStart(2, '0');
+        secondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+
+      function getCompetitionFromURL() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('competition');
+      }
+
+      function openCompetitionPage(id) {
+        const url = `${window.location.pathname}?competition=${encodeURIComponent(id)}`;
+        window.open(url, '_blank');
+      }
+
+      
+
+      function renderCompetitionDetailPage(id) {
+  const competition = competitionDetails.find(item => item.id === id);
+  if (!competition) return false;
+
+  const metaMap = {
+    'luz-roja-verde-azul': [
+      ['Límite físico', '20 x 15 x 15 cm'],
+      ['Peso máximo', '600 g'],
+      ['Detección', 'Sensor RGB o cámara'],
+      ['Enfoque', 'Reacción rápida al color']
+    ],
+    'laberinto-autonomo': [
+      ['Límite físico', '20 x 15 x 15 cm'],
+      ['Peso máximo', '600 g'],
+      ['Tiempo máximo', '3 minutos'],
+      ['Enfoque', 'Navegación autónoma']
+    ],
+    'maestro-esclavo': [
+      ['Límite físico', '20 x 15 x 15 cm'],
+      ['Peso máximo', '600 g por robot'],
+      ['Comunicación', 'Bluetooth, WiFi, cable o NRF'],
+      ['Enfoque', 'Réplica de trayectoria']
+    ],
+    'botes-rc': [
+      ['Límite físico', '30 x 15 cm'],
+      ['Peso máximo', 'Libre si flota estable'],
+      ['Control', 'Sistema RC'],
+      ['Enfoque', 'Velocidad y maniobrabilidad']
+    ],
+    'seguidor-linea-mixta': [
+      ['Límite físico', '20 x 15 x 15 cm'],
+      ['Peso máximo', '600 g'],
+      ['Sensores', 'IR o cámara'],
+      ['Enfoque', 'Adaptación de contraste']
+    ],
+    'robonav': [
+      ['Límite físico', '20 x 20 cm'],
+      ['Peso máximo', 'Excepción a la regla general'],
+      ['Navegación', 'Mapeo autónomo'],
+      ['Enfoque', 'QR / AprilTags']
+    ]
+  };
+
+  const extraGroups = {
+    'luz-roja-verde-azul': {
+      challenge: [
+        'El prototipo debe reaccionar correctamente a cada color proyectado.',
+        'La precisión de respuesta y la rapidez son determinantes.',
+        'Cada error afecta el tiempo final o genera penalización.'
+      ],
+      technical: [
+        'Se recomienda un sistema estable de lectura RGB.',
+        'La calibración de iluminación es clave para evitar fallos.',
+        'El control de frenado debe ser preciso para detenerse sin movimiento residual.'
+      ]
+    },
+    'laberinto-autonomo': {
+      challenge: [
+        'El robot debe encontrar la salida sin intervención humana.',
+        'Debe tomar decisiones en tiempo real frente al entorno.',
+        'La estabilidad del algoritmo es tan importante como la velocidad.'
+      ],
+      technical: [
+        'El laberinto puede construirse en MDF o cartón.',
+        'La lectura de distancias debe ser robusta en espacios cerrados.',
+        'La autonomía total es obligatoria durante la prueba.'
+      ]
+    },
+    'maestro-esclavo': {
+      challenge: [
+        'El robot Maestro recorre la pista y registra la trayectoria.',
+        'El robot Esclavo replica el recorrido de forma autónoma.',
+        'La calidad de la transmisión de datos es parte clave del reto.'
+      ],
+      technical: [
+        'El capitán del equipo controla únicamente al Maestro.',
+        'La comunicación debe evitar interferencia con otros equipos.',
+        'La diferencia de trayectoria influye directamente en la puntuación.'
+      ]
+    },
+    'botes-rc': {
+      challenge: [
+        'La prueba valora velocidad, maniobrabilidad y control.',
+        'El circuito obliga a tomar curvas con precisión entre boyas.',
+        'La estabilidad del bote afecta el rendimiento total.'
+      ],
+      technical: [
+        'No hay límite de peso si el bote mantiene flotabilidad estable.',
+        'Los componentes deben estar correctamente protegidos contra el agua.',
+        'Se recomienda un sistema RC de 2.4 GHz.'
+      ]
+    },
+    'seguidor-linea-mixta': {
+      challenge: [
+        'El robot debe adaptarse a cambios de contraste inesperados.',
+        'La continuidad del seguimiento pesa más que la velocidad pura.',
+        'La estabilidad del algoritmo evita salidas de pista.'
+      ],
+      technical: [
+        'No se permiten turbinas ni sistemas de succión.',
+        'Se recomienda usar varios sensores o visión artificial.',
+        'El cambio dinámico entre línea clara y oscura exige calibración precisa.'
+      ]
+    },
+    'robonav': {
+      challenge: [
+        'El robot debe mapear, navegar y detectar checkpoints.',
+        'La prueba simula un entorno dinámico y realista.',
+        'La integración entre percepción visual y navegación define el desempeño.'
+      ],
+      technical: [
+        'El entorno puede variar entre rondas.',
+        'Es obligatorio detectar QR o AprilTags mediante cámara.',
+        'El reinicio manual está permitido, pero penaliza la puntuación.'
+      ]
+    }
+  };
+
+  const info = extraGroups[id] || { challenge: [], technical: [] };
+  const meta = metaMap[id] || [];
+
+  document.body.classList.add('detail-page');
+  document.body.innerHTML = `
+    <section class="detail-hero">
+      <div class="container">
+        <a href="${window.location.pathname}" class="detail-back-link">← Volver a RoboFest USTA 2026</a>
+
+        <div class="detail-cover" style="background-image:url('${competition.image}')">
+          <div class="detail-cover-content">
+            <div class="detail-kicker">Detalle de competencia</div>
+            <h1 class="detail-title">${competition.title}</h1>
+            <p class="detail-summary">${competition.summary}</p>
+
+            <div class="detail-badges">
+              <div class="detail-badge">Robótica</div>
+              <div class="detail-badge">STEM</div>
+              <div class="detail-badge">Evento universitario</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-top-grid">
+          <div class="detail-panel soft">
+            <div class="detail-panel-title">Visión general</div>
+            <p class="detail-summary-lead">${competition.desc}</p>
+
+            <div class="detail-bottom-block">
+              <div class="detail-divider-title">¿Qué se evalúa?</div>
+              <div class="detail-list">
+                ${info.challenge.map(item => `<div class="detail-item strong">${item}</div>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-info-grid">
+            ${meta.map(([label, value]) => `
+              <div class="detail-info-box">
+                <div class="detail-info-label">${label}</div>
+                <div class="detail-info-value">${value}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-content">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="detail-section-stack">
+              <div class="detail-panel">
+                <div class="detail-panel-title">Reglas específicas de la prueba</div>
+                <div class="detail-list">
+                  ${competition.rules.map(rule => `<div class="detail-item">${rule}</div>`).join('')}
+                </div>
+              </div>
+
+              <div class="detail-panel">
+                <div class="detail-panel-title">Recomendaciones técnicas</div>
+                <div class="detail-list">
+                  ${info.technical.map(item => `<div class="detail-item">${item}</div>`).join('')}
+                </div>
+              </div>
+
+              <div class="detail-panel">
+                <div class="detail-panel-title">Herramientas permitidas</div>
+                <div class="detail-list two-cols">
+                  ${competition.tools.map(tool => `<div class="detail-item">${tool}</div>`).join('')}
+                </div>
+              </div>
+
+              <div class="detail-panel detail-general-rules">
+                <div class="detail-panel-title">Reglamento general del evento</div>
+                <div class="detail-list">
+                  ${generalRules.map(rule => `<div class="detail-item">${rule}</div>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="detail-sticky-side">
+              <div class="detail-highlight mb-4">
+                <div class="detail-panel-title">Condición de ganador</div>
+                <p>${competition.winner}</p>
+              </div>
+
+              <div class="detail-score-card">
+                <div class="detail-score-title">Sistema de puntuación</div>
+                <div class="detail-list">
+                  ${competition.scoring.map(item => `<div class="detail-item strong">${item}</div>`).join('')}
+                </div>
+              </div>
+
+              <div class="detail-score-card">
+                <div class="detail-score-title">Resumen rápido</div>
+                <div class="detail-list">
+                  <div class="detail-item">Categoría: ${competition.title}</div>
+                  <div class="detail-item">Modalidad: Competencia en vivo</div>
+                  <div class="detail-item">Equipo objetivo: Estudiantes y semilleros</div>
+                  <div class="detail-item">Enfoque: Precisión, estrategia y control</div>
+                </div>
+              </div>
+
+              <div class="detail-score-card">
+  <div class="detail-score-title">Documentación oficial</div>
+  <div class="detail-list">
+    <div class="detail-item strong">
+      Descarga el reglamento específico de esta categoría.
+    </div>
+  </div>
+
+  <div class="detail-cta-bar">
+    <a
+      id="downloadCompetitionRules"
+      href="${competition.reglamentoFile}"
+      download
+      target="_blank"
+      class="main-btn"
+    >
+      Descargar reglamento
+    </a>
+  </div>
+</div>
+              
+
+              <div class="detail-cta-bar">
+                <a href="${window.location.pathname}#inscripcion" class="main-btn">Inscribir equipo</a>
+                <a href="${window.location.pathname}" class="outline-btn" style="color: var(--royal-purple); background:white; border:1px solid rgba(109,40,217,.16);">Página principal</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="detail-footer">
+      <div class="container">
+        <p class="mb-0">© 2026 RoboFest USTA · Detalle de competencia</p>
+      </div> </section>
+  `;
+
+  return true;
+}
+
+      function renderCards() {
+        if (!cardsContainer) return;
+        cardsContainer.innerHTML = '';
+
+        competitionDetails.forEach((card) => {
+          const col = document.createElement('div');
+          col.className = 'col-md-6 col-xl-4';
+
+          col.innerHTML = `
+            <div class="competition-card">
+              <img src="${card.image}" alt="${card.title}" class="competition-image">
+              <div class="competition-card-body">
+                <div class="competition-year">2026</div>
+                <h4>${card.title}</h4>
+                <p>${card.desc}</p>
+
+                <div class="mini-tags">
+                  <span class="mini-tag">Robótica</span>
+                  <span class="mini-tag">Competencia</span>
+                  <span class="mini-tag">STEM</span>
+                </div>
+
+                <button class="link-btn" data-id="${card.id}">Ver reglamento</button>
+              </div>
+            </div>
+          `;
+
+          cardsContainer.appendChild(col);
+        });
+
+        document.querySelectorAll('.link-btn').forEach((button) => {
+          button.addEventListener('click', function () {
+            openCompetitionPage(this.dataset.id);
+          });
+        });
+      }
+
+      function renderAgenda() {
+        if (!agendaContainer) return;
+        agendaContainer.innerHTML = '';
+
+        agenda.forEach((item, index) => {
+          const div = document.createElement('div');
+          div.className = 'agenda-item';
+          div.innerHTML = `
+            <div class="agenda-number">${index + 1}</div>
+            <div>
+              <div class="agenda-item-title">${item.title}</div>
+              <p class="agenda-item-desc">${item.desc}</p>
+            </div>
+          `;
+          agendaContainer.appendChild(div);
+        });
+      }
+
+      function fillCompetitionSelect() {
+        if (!competitionSelect) return;
+        competitionSelect.innerHTML = '<option value="">Selecciona una competencia</option>';
+
+        competitionDetails.forEach((item) => {
+          const option = document.createElement('option');
+          option.value = item.title;
+          option.textContent = item.title;
+          competitionSelect.appendChild(option);
+        });
+      }
+
+      if (registroForm) {
+        registroForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const teamName = document.getElementById('teamName')?.value.trim() || '';
+          const captainName = document.getElementById('captainName')?.value.trim() || '';
+          const email = document.getElementById('email')?.value.trim() || '';
+          const competition = document.getElementById('competition')?.value || '';
+
+          if (!formMessage) return;
+
+          if (!teamName || !captainName || !email || !competition) {
+            formMessage.style.display = 'block';
+            formMessage.style.background = 'rgba(239, 68, 68, 0.15)';
+            formMessage.style.border = '1px solid rgba(239, 68, 68, 0.35)';
+            formMessage.style.color = '#991b1b';
+            formMessage.textContent = 'Por favor completa todos los campos.';
+            return;
+          }
+
+          formMessage.style.display = 'block';
+          formMessage.style.background = 'rgba(34, 197, 94, 0.12)';
+          formMessage.style.border = '1px solid rgba(34, 197, 94, 0.25)';
+          formMessage.style.color = '#166534';
+          formMessage.textContent = `Inscripción registrada para "${teamName}" en la categoría "${competition}".`;
+
+          registroForm.reset();
+        });
+      }
+
+      const selectedCompetition = getCompetitionFromURL();
+
+      if (selectedCompetition) {
+        renderCompetitionDetailPage(selectedCompetition);
+      } else {
+        renderCards();
+        renderAgenda();
+        fillCompetitionSelect();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+      }
+    });
+  </script>
+</body>
+</html>
